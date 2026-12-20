@@ -2,7 +2,8 @@
 # Builds a signed Android APK for Rustudio using the Android SDK/NDK directly
 # (no Gradle required).
 
-#   tools/android/build-apk.sh                 # arm64-v8a release APK (real devices)
+#   tools/android/build-apk.sh                 # arm64-v8a Lite APK (real devices)
+#   tools/android/build-apk.sh --profile release-android # full-size Android build
 #   tools/android/build-apk.sh --arm32         # armeabi-v7a 32-bit ARM release APK
 #   tools/android/build-apk.sh --x86_64        # x86_64 APK (local Android emulator)
 #   tools/android/build-apk.sh --universal     # arm64-v8a + x86_64 APK
@@ -16,7 +17,7 @@ ROOT=$(pwd)
 
 ABIS=("arm64-v8a")
 OUT_SUFFIX="arm64-v8a"
-PROFILE="release-android"
+PROFILE="release-android-lite"
 LOCKED="--locked"
 
 while [ "$#" -gt 0 ]; do
