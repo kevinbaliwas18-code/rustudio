@@ -34,6 +34,12 @@ blake3 = "1"
 chrono = { version = "0.4.35", default-features = false, features = ["clock"] }
 zstd = "0.13"
 # geometry_ops' convex hull (rapier's parry).
+# Keep the profiler hooks on Android, but avoid pulling Rayon into the
+# mobile Lite build. Desktop and other targets retain parallel physics.
+[target.'cfg(target_os = "android")'.dependencies]
+rapier3d = { version = "0.36", features = ["profiler"] }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
 rapier3d = { version = "0.36", features = ["parallel", "profiler"] }
 rustudio-account = { path = "../rustudio-account" }
 # gui.rs hinted_ellipsis: TextTruncate's ellipsis advances by its hinted
