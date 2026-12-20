@@ -107,6 +107,16 @@ lto = "thin"
 codegen-units = 1
 strip = "symbols"
 
+# Smaller Android APK profile for the SATISFY Mobile Lite build. This favors
+# binary size over peak native-code throughput; runtime graphics quality is
+# still controlled separately by the existing Android performance settings.
+[profile.release-android-lite]
+inherits = "release-android"
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
 # Fast optimized web profile for local / Tailscale iteration (scripts/build-web-fast.sh).
 [profile.web-fast]
 inherits = "release"
