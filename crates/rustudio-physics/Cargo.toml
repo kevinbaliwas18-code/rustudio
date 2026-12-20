@@ -16,12 +16,6 @@ rustc-hash = "2"
 # The Studio solver port steps rapier's collision detection and its own
 # solver; `parallel` gives the rayon pool the world step and the joints fan
 # out on, `profiler` the per-stage timing the bench reads.
-# Keep the profiler hooks on Android, but avoid pulling Rayon into the
-# mobile Lite build. Desktop and other targets retain parallel physics.
-[target.'cfg(target_os = "android")'.dependencies]
-rapier3d = { version = "0.36", features = ["profiler"] }
-
-[target.'cfg(not(target_os = "android"))'.dependencies]
 rapier3d = { version = "0.36", features = ["parallel", "profiler"] }
 # solver_ticks reads its scene files as JSON.
 serde = { version = "1", features = ["derive"] }
